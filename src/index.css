@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0b0d14;
+    color: #f1f5f9;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #293249 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #293249;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #3a4664;
+  }
+}
+
+/* Custom sleek range slider */
+input[type="range"].compas-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].compas-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #232a3e;
+}
+
+input[type="range"].compas-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fb7185, #8b5cf6);
+  border: 2px solid #f8fafc;
+  box-shadow: 0 2px 10px rgba(244, 63, 94, 0.45);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].compas-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].compas-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #232a3e;
+}
+
+input[type="range"].compas-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fb7185, #8b5cf6);
+  border: 2px solid #f8fafc;
+  box-shadow: 0 2px 10px rgba(244, 63, 94, 0.45);
+}
+
+.safe-pb {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+@keyframes beatPulse {
+  0% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+}
+
+.animate-beat-pulse {
+  animation: beatPulse 0.22s ease-out;
+}
